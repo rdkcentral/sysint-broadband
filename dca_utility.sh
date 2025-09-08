@@ -97,6 +97,9 @@ if [ "x$T2_ENABLE" == "xtrue" ]; then
     if [ ! -z "$t2Pid" ]; then
         if [ $triggerType -eq 2 ]; then
             echo_t "$0 : forced DCA execution before log upload/reboot. Signalling $T2_0_APP with level SIGUSR1 !!!" >> $T2_0_LOGFILE
+            # Remove previous telemetry completion flag. 
+            # Ideally handled by calling scripts; added here for safety.
+            rm -rf TELEMETRY_EXEC_COMPLETE
             kill -10 $t2Pid
             sleep 120
             if [ "x$DCA_MULTI_CORE_SUPPORTED" = "xyes" ]; then 
