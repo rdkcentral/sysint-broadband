@@ -62,7 +62,7 @@ case $oper in
            start)
          WAN_INTERFACE=$(getWanInterfaceName)
          DEF_WAN_INTERFACE=$(getWanMacInterfaceName)
-	     if [ -f "/nvram/ETHWAN_ENABLE" ];then
+	     if [ -f "/nvram/ETHWAN_ENABLE" ] || [ -f "/nvram/PON_GATEWAY" ]; then
 		CM_IPV4=`ifconfig $WAN_INTERFACE | grep "inet addr" | awk '/inet/{print $2}'  | cut -f2 -d: | head -n1`
 		IpCheckVal=$(echo ${CM_IPV4} | tr "." " " | awk '{ print $3"."$4 }')
 		Check=$(ip_to_hex $IpCheckVal)
@@ -141,7 +141,7 @@ case $oper in
              else
                      REVSSH_PID1=""
              fi
-             GetConfigFile /tmp/nvgeajacl.ipe stdout | /usr/bin/ssh -i /dev/stdin $args &
+             GetConfigFile /tmp/webpa-user stdout | /usr/bin/ssh -i /dev/stdin $args &
              sleep 10
              REVSSH_PID2=`cat /var/tmp/rssh.pid `
              if [ -z "$REVSSH_PID2" ] ||[ "$REVSSH_PID1" == "$REVSSH_PID2" ]; then
