@@ -76,8 +76,11 @@ getMacAddressOnly()
          if [ -z "$mac" ]; then
             mac=$(sysevent get eth_wan_mac | tr '[a-f]' '[A-F]')
          fi
-     else	
-        mac=`cat /sys/class/net/$wan_interface/address | sed 's/://g' | tr '[a-f]' '[A-F]'`
+     elif [ "$BOX_TYPE" = "SCER11BEL" ]; then
+         rawmac=$(dmcli eRT retv Device.DeviceInfo.X_COMCAST-COM_CM_MAC | tr -d ':')
+	 mac=$(printf "%012X" $((0x$rawmac + 2)) | sed 's/../&:/g;s/:$//')
+     else
+	 mac=`cat /sys/class/net/$wan_interface/address | tr '[a-f]' '[A-F]'`
      fi
      echo $mac
 }
