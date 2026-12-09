@@ -254,6 +254,8 @@ backupLogsonReboot_nvram2()
             # Similar to RDKB-9204 - Avoid telemetry computation from GUI or SNMP initiated reboot
             echo_t  "[DEBUG] $0 telemetry reports excluded to avoid delays in reboot from SNMP/TR181/GUI !!!" >> /rdklogs/logs/telemetry2_0.txt.0
 	else 
+            # Remove previous telemetry completion flag.
+            rm -rf $DCA_COMPLETED
             sh /lib/rdk/dca_utility.sh 2 &
             local loop=0
             while :
