@@ -145,6 +145,8 @@ flush_atom_logs()
     if [ "x$T2_ENABLE" == "xtrue" ]; then  
     	echo_t  "[DEBUG] $0 Notify telemetry to execute now before log upload !!!" >> /rdklogs/logs/telemetry2_0.txt.0
     	echo_t  "[DEBUG] $0 Notify telemetry to execute now before log upload !!!"
+        # Remove previous telemetry completion flag.
+        rm -rf $DCA_COMPLETED
         sh /lib/rdk/dca_utility.sh 2 &
     else
         GetConfigFile $PEER_COMM_ID stdout | ssh -I $IDLE_TIMEOUT -i /dev/stdin root@$ATOM_INTERFACE_IP "/bin/echo 'execTelemetry' > $TELEMETRY_INOTIFY_EVENT" > /dev/null 2>&1
@@ -635,6 +637,8 @@ backupnvram2logs()
         else
 		        echo_t  "[DEBUG] $0 Notify telemetry to execute now before log upload !!!" >> /rdklogs/logs/telemetry2_0.txt.0
 		        echo_t  "[DEBUG] $0 Notify telemetry to execute now before log upload !!!"
+                        # Remove previous telemetry completion flag. 
+                        rm -rf $DCA_COMPLETED
 			sh /lib/rdk/dca_utility.sh 2 &
 			local loop=0
 			while :
