@@ -36,9 +36,9 @@ fi
 #Retrieve Parameter2
 mkdir -p /tmp/xhs
 if [ "$cust_idx" = "cox" ];then
-    COMMID="/tmp/xhs/xhs-param2-cox"
+    COMMID="/tmp/xhs/cyavtfjzx.pse-cox"
 else
-    COMMID="/tmp/xhs/xhs-param2"
+    COMMID="/tmp/xhs/cyavtfjzx.pse"
 fi
 
 GetConfigFile $COMMID
